@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Замените your-domain.com на реальный домен перед деплоем
+Sitemap: https://your-domain.com/sitemap.xml

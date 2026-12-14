@@ -1,0 +1,2 @@
+# Netlify SPA fallback — отдаёт index.html для любого пути
+/*    /index.html   200

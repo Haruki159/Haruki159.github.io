@@ -1,0 +1,60 @@
+{
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "education": "Education",
+    "contact": "Contact"
+  },
+  "hero": {
+    "name": "Artem Zyryanov",
+    "role": "Junior Frontend Developer",
+    "slogan": "Web interface development in various styles",
+    "telegram": "Telegram",
+    "github": "GitHub"
+  },
+  "about": {
+    "title": "About Me",
+    "text1": "I've been in IT for 4 years. I started with backend and systems programming, but frontend increasingly captivated me.",
+    "text2": "Currently looking for my first junior/mid frontend developer job. Growing in React, TypeScript and the modern web.",
+    "looking": "Looking for:",
+    "roleLooking": "Junior/Mid Frontend Developer"
+  },
+  "skills": {
+    "title": "Skills",
+    "confident": "Confident",
+    "learning": "Learning",
+    "items": [
+      { "name": "HTML/CSS", "level": "confident" },
+      { "name": "JavaScript", "level": "confident" },
+      { "name": "TypeScript", "level": "learning" },
+      { "name": "React", "level": "learning" },
+      { "name": "C#", "level": "confident" },
+      { "name": "Rust", "level": "learning" }
+    ]
+  },
+  "projects": {
+    "title": "Projects",
+    "todo": "TODO: fill in real projects from github.com/haruki159",
+    "allProjects": "All projects → GitHub"
+  },
+  "education": {
+    "title": "Education and Path",
+    "diploma": "Diploma",
+    "selfStudy": "Self-education",
+    "items": [
+      { "label": "Diploma", "text": "Higher education, technical specialty" },
+      { "label": "Self-education", "text": "React, TypeScript, Tailwind CSS, Framer Motion, Git, CI/CD, motion design" },
+      { "label": "IT Experience", "text": "4 years in development, including backend (C#) and systems programming (Rust)" }
+    ]
+  },
+  "contact": {
+    "title": "Get in touch",
+    "telegram": "Telegram",
+    "github": "GitHub"
+  },
+  "controls": {
+    "theme": "Toggle theme",
+    "language": "Switch language"
+  }
+}

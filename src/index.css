@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   CSS-переменные цветовой палитры
+   Тёмная:  #0A0A0B / #141416 / #EDEDED / #6366F1
+   Светлая: #FAFAFA / #FFFFFF / #0A0A0B / #6366F1
+   ========================================= */
+@layer base {
+  :root {
+    --bg: #FAFAFA;
+    --surface: #FFFFFF;
+    --surface-2: #F3F4F6;
+    --text: #0A0A0B;
+    --text-muted: #4B5563;
+    --border: #E5E7EB;
+    --accent: #6366F1;
+    --accent-hover: #4F46E5;
+    --accent-glow: rgba(99, 102, 241, 0.35);
+  }
+
+  .dark {
+    --bg: #0A0A0B;
+    --surface: #141416;
+    --surface-2: #1E1E22;
+    --text: #EDEDED;
+    --text-muted: #9CA3AF;
+    --border: #27272A;
+    --accent: #6366F1;
+    --accent-hover: #818CF8;
+    --accent-glow: rgba(99, 102, 241, 0.25);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    min-height: 100vh;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--surface);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* =========================================
+   Утилиты (произвольные значения CSS-переменных)
+   ========================================= */
+@layer utilities {
+  .text-var { color: var(--text); }
+  .text-muted-var { color: var(--text-muted); }
+  .bg-var { background-color: var(--bg); }
+  .bg-surface { background-color: var(--surface); }
+  .bg-surface-2 { background-color: var(--surface-2); }
+  .border-var { border-color: var(--border); }
+  .accent-var { color: var(--accent); }
+  .bg-accent { background-color: var(--accent); }
+  .shadow-accent { box-shadow: 0 10px 30px -10px var(--accent-glow); }
+}
+
+/* =========================================
+   Кастомный курсор (только десктоп)
+   ========================================= */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease,
+    background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.custom-cursor.hovered {
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  border-color: transparent;
+}
+
+/* =========================================
+   Деликатный анимированный фон (без частиц)
+   ========================================= */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  mask-image: radial-gradient(circle, #000 55%, transparent 100%);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: drift 20s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  background: var(--accent);
+  width: 520px;
+  height: 520px;
+  top: -10%;
+  left: -10%;
+  animation-duration: 26s;
+}
+
+.blob-2 {
+  background: #EC4899;
+  width: 400px;
+  height: 400px;
+  bottom: -8%;
+  right: -8%;
+  animation-duration: 22s;
+  animation-delay: -6s;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(130px, 100px); }
+}
+
+/* =========================================
+   prefers-reduced-motion
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .blob { animation: none !important; }
+}
+
+/* =========================================
+   Компонентные утилиты
+   ========================================= */
+.section-pad { @apply px-4 py-24; }
+.container-max { @apply max-w-7xl mx-auto; }
+.section-header { @apply mb-16 text-center; }
+
+.section-title {
+  @apply font-heading text-4xl md:text-6xl font-bold tracking-tight;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  @apply text-lg md:text-xl max-w-2xl mx-auto leading-relaxed;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.accent-line {
+  @apply mt-8 h-1 w-16 rounded-full mx-auto;
+  background-color: var(--accent);
+}
+
+.glass {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium transition-all active:scale-95;
+  display: inline-flex;
+  background-color: var(--accent);
+  color: var(--surface);
+  box-shadow: 0 10px 30px -10px var(--accent-glow);
+}
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium transition-all active:scale-95;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+}
+.btn-outline:hover {
+  background-color: var(--accent);
+  color: var(--surface);
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm transition-all;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+}
+.btn-ghost:hover {
+  background-color: var(--accent);
+  color: var(--surface);
+}
+
+.card-project {
+  @apply relative rounded-2xl p-6 transition-all duration-500;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+.card-project:hover {
+  border-color: var(--accent);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(99, 102, 241, 0.15);
+  transform: translateY(-4px);
+}
+
+.card-project-image {
+  @apply h-48 rounded-xl overflow-hidden mb-4 relative;
+  background-color: var(--border);
+}
+
+.card-project-image img {
+  @apply w-full h-full object-cover transition-transform duration-700;
+}
+.card-project:hover img {
+  transform: scale(1.05);
+}
+
+.tag {
+  @apply px-2.5 py-1 rounded uppercase tracking-wider;
+  font-size: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--text);
+  opacity: 0.4;
+}
+
+.tag.accent {
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: var(--surface);
+  opacity: 1;
+}
+
+.btn-primary:focus-visible,
+.btn-outline:focus-visible,
+.btn-ghost:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+

@@ -1,0 +1,60 @@
+{
+  "nav": {
+    "about": "Обо мне",
+    "skills": "Навыки",
+    "projects": "Проекты",
+    "education": "Образование",
+    "contact": "Контакты"
+  },
+  "hero": {
+    "name": "Зырянов Артем Владимирович",
+    "role": "Junior Frontend Developer",
+    "slogan": "Разработка веб-интерфейсов в разных стилях",
+    "telegram": "Telegram",
+    "github": "GitHub"
+  },
+  "about": {
+    "title": "Обо мне",
+    "text1": "В IT уже 4 года. Путь начался с бэкенда и системного программирования, но всё больше меня увлекал frontend.",
+    "text2": "Сейчас ищу первую работу junior/mid frontend-разработчика. Развиваюсь в React, TypeScript и современном вебе.",
+    "looking": "Что ищу:",
+    "roleLooking": "Junior/Mid Frontend Developer"
+  },
+  "skills": {
+    "title": "Навыки",
+    "confident": "Уверенно",
+    "learning": "Изучаю",
+    "items": [
+      { "name": "HTML/CSS", "level": "confident" },
+      { "name": "JavaScript", "level": "confident" },
+      { "name": "TypeScript", "level": "learning" },
+      { "name": "React", "level": "learning" },
+      { "name": "C#", "level": "confident" },
+      { "name": "Rust", "level": "learning" }
+    ]
+  },
+  "projects": {
+    "title": "Проекты",
+    "todo": "TODO: заполнить реальные проекты из github.com/haruki159",
+    "allProjects": "Все проекты → GitHub"
+  },
+  "education": {
+    "title": "Образование и путь",
+    "diploma": "Диплом",
+    "selfStudy": "Самообразование",
+    "items": [
+      { "label": "Диплом", "text": "Высшее образование, техническая специальность" },
+      { "label": "Самообразование", "text": "React, TypeScript, Tailwind CSS, Framer Motion, Git, CI/CD, моушн-дизайн" },
+      { "label": "Опыт в IT", "text": "4 года в разработке, включая бэкенд (C#) и системное программирование (Rust)" }
+    ]
+  },
+  "contact": {
+    "title": "Связаться со мной",
+    "telegram": "Telegram",
+    "github": "GitHub"
+  },
+  "controls": {
+    "theme": "Сменить тему оформления",
+    "language": "Сменить язык"
+  }
+}
